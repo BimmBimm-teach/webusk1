@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Filament\Resources\Produks\Schemas;
+
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Schema;
+
+class ProdukForm
+{
+    public static function configure(Schema $schema): Schema
+    {
+        return $schema
+            ->components([
+                TextInput::make('kode')->required()->unique(ignorable:fn
+($record)=>$record),
+TextInput::make('nama')->required(),
+TextInput::make('tipe')->required(),
+TextInput::make('jenis')->required(),
+TextInput::make('harga')->required()->numeric(),
+TextInput::make('stok')->required()->numeric(),
+FileUpload::make('image')->required()
+->disk('public')
+->directory('produk')
+->image()
+->required()
+->columnSpanFull(),
+            ]);
+    }
+}
